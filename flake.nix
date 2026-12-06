@@ -66,34 +66,29 @@
                                                 {
                                                     imports  = [ ( sequential.lib { } ).implementation ] ;
                                                     options.baseline =
-                                                        lib.mkOption
-                                                            {
-                                                                default =
-                                                                    { remote , scratch , target } :
-                                                                        pkgs.writeShellApplication
-                                                                            {
-                                                                                name = "baseline" ;
-                                                                                runtimeInputs = [ pkgs.coreutils pkgs.git ] ;
-                                                                                text =
-                                                                                    ''
-                                                                                        STATUS="$( git status --porcelain )" || exit 9
-                                                                                        if [[ -n "$STATUS" ]]
-                                                                                        then
-                                                                                            echo "Working tree is not clean; aborting." >&2
-                                                                                            exit 9
-                                                                                        fi
-                                                                                        if ! git fetch "${ remote }" "+${ target }:refs/remotes/${ remote }/${ target }" > /dev/null 2>&1
-                                                                                        then
-                                                                                            git switch --orphan "${ target }"
-                                                                                            git commit --m "" --allow-empty --allow-empty-message
-                                                                                            git push "${ remote }" "${ target }"
-                                                                                        fi
-                                                                                        SEQUENTIAL="$( sequential )"
-                                                                                        git switch --create "${ scratch }$SEQUENTIAL" "${ remote }/${ target }"
-                                                                                    '' ;
-                                                                            } ;
-                                                                type = lib.types.functionTo lib.types.package ;
-                                                            } ;
+                                                        { remote , scratch , target } :
+                                                            pkgs.writeShellApplication
+                                                                {
+                                                                    name = "baseline" ;
+                                                                    runtimeInputs = [ pkgs.coreutils pkgs.git ] ;
+                                                                    text =
+                                                                        ''
+                                                                            STATUS="$( git status --porcelain )" || exit 9
+                                                                            if [[ -n "$STATUS" ]]
+                                                                            then
+                                                                                echo "Working tree is not clean; aborting." >&2
+                                                                                exit 9
+                                                                            fi
+                                                                            if ! git fetch "${ remote }" "+${ target }:refs/remotes/${ remote }/${ target }" > /dev/null 2>&1
+                                                                            then
+                                                                                git switch --orphan "${ target }"
+                                                                                git commit --m "" --allow-empty --allow-empty-message
+                                                                                git push "${ remote }" "${ target }"
+                                                                            fi
+                                                                            SEQUENTIAL="$( sequential )"
+                                                                            git switch --create "${ scratch }$SEQUENTIAL" "${ remote }/${ target }"
+                                                                        '' ;
+                                                                } ;
                                                 } ;
                             in
                                 {
