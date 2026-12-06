@@ -1,7 +1,11 @@
 {
-    inputs = { sequential.url = "github:AFnRFCb7/404a4e0b-3126-4dcc-a59b-5590bc5917f6" ; } ;
+    inputs =
+        {
+            sequential.url = "github:AFnRFCb7/404a4e0b-3126-4dcc-a59b-5590bc5917f6" ;
+            write-shell-json-application.url = "github:AFnRFCb7/75785aa4-b09d-4224-92b3-f4ac9616efa2" ;
+        } ;
     outputs =
-        { self , sequential } :
+        { self , sequential , write-shell-json-application } :
             {
                 lib =
                     { input ? x : x , output ? x : x } :
@@ -38,7 +42,7 @@
                                                                                             git config user.email "tester@tester"
                                                                                             git config user.name "tester"
                                                                                             git remote add "${ remote }" "$ORIGIN"
-                                                                                            git config alias.baseline "!${ config.baseline arguments }/bin/baseline"
+                                                                                            git config alias.baseline ''"!${ config.baseline arguments }/bin/baseline"''
                                                                                             git baseline
                                                                                             diff --exclude=.git ${ builtins.concatStringsSep " " ( builtins.map ( value : "--exclude=${ lib.escapeShellArg value }" ) ignore ) } --recursive --unified "${ expected }" .
                                                                                             BRANCH="$( git rev-parse --abbrev-ref HEAD)"
@@ -68,9 +72,10 @@
                                                 {
                                                     config.baseline =
                                                         { remote , scratch , target } :
-                                                            pkgs.writeShellApplication
+                                                            config.write-shell-json-application
                                                                 {
                                                                     name = "baseline" ;
+                                                                    output = true ;
                                                                     runtimeInputs = [ config.sequential.packages.use pkgs.coreutils pkgs.git ] ;
                                                                     text =
                                                                         ''
@@ -91,7 +96,7 @@
                                                                             git switch --create "${ scratch }$SEQUENTIAL" "${ remote }/${ target }"
                                                                         '' ;
                                                                 } ;
-                                                    imports  = [ ( sequential.lib { } ).implementation ] ;
+                                                    imports  = [ ( sequential.lib { } ).implementation ( write-shell-application.lib { } ).implementation ] ;
                                                     options.baseline = lib.mkOption { readOnly = true ; type = lib.types.functionTo lib.types.package ; } ;
                                                 } ;
                             in
