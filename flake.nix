@@ -22,9 +22,10 @@
                                                                             pkgs.writeShellApplication
                                                                                 {
                                                                                     name = "baseline" ;
-                                                                                    runtimeInputs = [ pkgs.coreutils pkgs.diffutils pkgs.git ] ;
+                                                                                    runtimeInputs = [ config.sequential.packages.setup pkgs.coreutils pkgs.diffutils pkgs.git ] ;
                                                                                     text =
                                                                                         ''
+                                                                                            sequential
                                                                                             ORIGIN="$( mktemp --directory )"
                                                                                             cd "$ORIGIN"
                                                                                             git init
@@ -54,6 +55,7 @@
                                                     } ;
                                             testScript =
                                                 ''
+                                                    client.wait_for_unit("multi-user.target")
                                                     client.succeed("baseline")
                                                 '' ;
                                         } ;
@@ -64,13 +66,12 @@
                                         in
                                             with identified ;
                                                 {
-                                                    imports  = [ ( sequential.lib { } ).implementation ] ;
-                                                    options.baseline =
+                                                    config.baseline =
                                                         { remote , scratch , target } :
                                                             pkgs.writeShellApplication
                                                                 {
                                                                     name = "baseline" ;
-                                                                    runtimeInputs = [ pkgs.coreutils pkgs.git ] ;
+                                                                    runtimeInputs = [ config.sequential.packages.use pkgs.coreutils pkgs.git ] ;
                                                                     text =
                                                                         ''
                                                                             STATUS="$( git status --porcelain )" || exit 9
@@ -84,11 +85,14 @@
                                                                                 git switch --orphan "${ target }"
                                                                                 git commit --m "" --allow-empty --allow-empty-message
                                                                                 git push "${ remote }" "${ target }"
+                                                                                git fetch "${ remote }" "+${ target }:refs/remotes/${ remote }/${ target }"
                                                                             fi
                                                                             SEQUENTIAL="$( sequential )"
                                                                             git switch --create "${ scratch }$SEQUENTIAL" "${ remote }/${ target }"
                                                                         '' ;
                                                                 } ;
+                                                    imports  = [ ( sequential.lib { } ).implementation ] ;
+                                                    options.baseline = lib.mkOption { readOnly = true ; type = lib.types.functionTo lib.types.package ; } ;
                                                 } ;
                             in
                                 {
