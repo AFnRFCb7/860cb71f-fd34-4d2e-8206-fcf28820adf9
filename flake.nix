@@ -154,7 +154,7 @@
                                                                             '' ;
                                                                     }
                                                                     {
-                                                                        runtime-inputs = builtins.trace "8746696954456717" ( { pkgs , ... } : [ pkgs.coreutils pkgs.git ] ) ;
+                                                                        runtime-inputs = { pkgs , ... } : [ pkgs.coreutils pkgs.git ] ;
                                                                         text = post-verification ;
                                                                     } ;
                                                 implementation = implementation ;
