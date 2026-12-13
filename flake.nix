@@ -58,6 +58,7 @@
                                                 {
                                                     config.baseline = config.write-lazy-shell-application application ;
                                                     imports = [ ( bootstrap.lib { input = input ; output = output ; } ).implementation ] ;
+                                                    key = "9957331289646437" ;
                                                     options.baseline = lib.mkOption { type = lib.types.functionTo lib.types.package ; } ;
                                                 } ;
                                         in
