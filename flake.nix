@@ -114,7 +114,6 @@
                                                                     { implementation = implementation ; status = status ; standard-output = "" ; }
                                                                     {
                                                                         runtime-inputs =
-                                                                            builtins.trace "5626368533222367" (
                                                                             { pkgs , ... } :
                                                                                 [
                                                                                     pkgs.git
@@ -136,7 +135,7 @@
                                                                                                         ) ;
                                                                                             }
                                                                                     )
-                                                                                ] ) ;
+                                                                                ] ;
                                                                         text =
                                                                             ''
                                                                                 BRANCH="$( git -C ${ source }/work rev-parse --abbrev-ref HEAD )"
