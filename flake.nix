@@ -74,7 +74,6 @@
                                                                     runNixOSTest
                                                                     {
                                                                         runtime-inputs =
-                                                                            builtins.trace "7168824455585767" (
                                                                             { config , pkgs , ... } :
                                                                                 [
                                                                                     pkgs.coreutils
@@ -96,7 +95,7 @@
                                                                                                 text = setup-work ;
                                                                                             }
                                                                                     )
-                                                                                ] ) ;
+                                                                                ] ;
                                                                         text =
                                                                             ''
                                                                                 sequential
