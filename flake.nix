@@ -33,7 +33,7 @@
                                                     name = "baseline" ;
                                                     output = false ;
                                                     posts = posts ;
-                                                    runtime-inputs = builtins.trace "4969153539362274" ( { config , pkgs , ... } : [ ( config.bootstrap { email = "WRONG" ; name = "WRONG" ; posts = [ ] ; target = "WRONG" ; } ) config.sequential.packages.use pkgs.coreutils pkgs.git ] ) ;
+                                                    runtime-inputs = { config , pkgs , ... } : [ ( config.bootstrap { email = "WRONG" ; name = "WRONG" ; posts = [ ] ; target = "WRONG" ; } ) config.sequential.packages.use pkgs.coreutils pkgs.git ] ;
                                                     text =
                                                         ''
                                                             cd /mounts/top/work
